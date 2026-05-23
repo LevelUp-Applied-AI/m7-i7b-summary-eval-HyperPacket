@@ -13,16 +13,15 @@ make summarize    # runs full pipeline; first run downloads ~250 MB
 
 The first call to `pipeline("summarization", ...)` downloads the model. Plan ~3 minutes for the first run; subsequent runs use cached weights. The full evaluation on 120 articles completes in ~6–8 minutes on CPU after the model is cached.
 
-## What you will produce
+## Model and Dataset
+This project uses the `sshleifer/distilbart-cnn-6-6` summarization model, which is a distilled version of BART fine-tuned on the CNN/DailyMail dataset to produce high-quality abstractive summaries efficiently. 
 
-Committed:
-- `summarize.py` — your implementation
-- Updated `README.md` — 1–2 paragraphs documenting model id, corpus version, re-run command (this section is the template; replace it)
-- `summary_predictions.csv` — 120 rows with reference, predicted, and per-summary ROUGE
-- `summary_metrics.json` — aggregate ROUGE-1/2/L F1
-- `integrated-evaluation-report.md` — six-section integrated report (the M7 deliverable). Includes an optional Section 7 (Challenge Extensions) for learners completing challenge tiers — see the integration's learner guide.
+The evaluation is performed on a curated corpus of 120 tech and entertainment news articles originally curated in Module 6. The reference summaries for these articles are available in `data/tech_news_summaries_reference.csv`.
 
-**No model file** — pre-trained model loads from Hugging Face Hub at runtime.
+To reproduce the evaluation, run:
+```bash
+make summarize
+```
 
 ## Data
 
