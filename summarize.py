@@ -11,6 +11,8 @@ import json
 import os
 
 import pandas as pd
+from transformers import pipeline
+from rouge_score import rouge_scorer
 
 
 # -- Helpers (provided — do NOT modify) --------------------------------------
@@ -36,8 +38,7 @@ def _output_path() -> str:
 
 def build_summarizer(model_name: str):
     """Construct a Hugging Face summarization pipeline."""
-    # TODO: build a summarization pipeline using the given model name (same as the drill)
-    raise NotImplementedError("build_summarizer not implemented")
+    return pipeline("summarization", model=model_name)
 
 
 def summarize_one(summ, text: str, max_length: int = 120, min_length: int = 30) -> str:
@@ -47,8 +48,8 @@ def summarize_one(summ, text: str, max_length: int = 120, min_length: int = 30) 
     Use do_sample=False, num_beams=4. Return the summary STRING from
     [0]["summary_text"].
     """
-    # TODO: invoke the pipeline with deterministic generation parameters (no sampling, beam search) and return the summary string
-    raise NotImplementedError("summarize_one not implemented")
+    out = summ(text, max_length=max_length, min_length=min_length, do_sample=False, num_beams=4, truncation=True)
+    return out[0]["summary_text"]
 
 
 # -- Task 2: ROUGE -----------------------------------------------------------
@@ -62,9 +63,13 @@ def compute_rouge(pred: str, ref: str) -> dict:
 
     Returns {"rouge1": float, "rouge2": float, "rougeL": float}, all F1.
     """
-    # TODO: build a stemming-enabled ROUGE scorer over the three metric variants
-    # TODO: score the (reference, predicted) pair and return F1 measures only (note argument order)
-    raise NotImplementedError("compute_rouge not implemented")
+    scorer = rouge_scorer.RougeScorer(['rouge1', 'rouge2', 'rougeL'], use_stemmer=True)
+    scores = scorer.score(ref, pred)
+    return {
+        "rouge1": scores["rouge1"].fmeasure,
+        "rouge2": scores["rouge2"].fmeasure,
+        "rougeL": scores["rougeL"].fmeasure,
+    }
 
 
 # -- Task 3: Evaluate over the corpus ----------------------------------------
@@ -85,10 +90,39 @@ def evaluate_summaries(summ, articles_df: pd.DataFrame, refs_df: pd.DataFrame) -
 
     Joins articles_df and refs_df on article_id.
     """
-    # TODO: merge the two DataFrames on article_id
-    # TODO: iterate, summarize each article, compute ROUGE vs. reference
-    # TODO: aggregate (mean across summaries) and return the dict
-    raise NotImplementedError("evaluate_summaries not implemented")
+    df = pd.merge(articles_df, refs_df, on="article_id")
+    predictions = []
+    
+    r1_list, r2_list, rL_list = [], [], []
+    
+    for _, row in df.iterrows():
+        article_id = row["article_id"]
+        text = row["text"]
+        ref_summary = row["reference_summary"]
+        
+        pred_summary = summarize_one(summ, text)
+        scores = compute_rouge(pred_summary, ref_summary)
+        
+        r1_list.append(scores["rouge1"])
+        r2_list.append(scores["rouge2"])
+        rL_list.append(scores["rougeL"])
+        
+        predictions.append({
+            "article_id": article_id,
+            "reference_summary": ref_summary,
+            "predicted_summary": pred_summary,
+            "rouge1": scores["rouge1"],
+            "rouge2": scores["rouge2"],
+            "rougeL": scores["rougeL"]
+        })
+        
+    return {
+        "rouge1": sum(r1_list) / len(r1_list) if r1_list else 0.0,
+        "rouge2": sum(r2_list) / len(r2_list) if r2_list else 0.0,
+        "rougeL": sum(rL_list) / len(rL_list) if rL_list else 0.0,
+        "n": len(predictions),
+        "predictions": predictions
+    }
 
 
 # -- Task 4: Orchestrate -----------------------------------------------------
