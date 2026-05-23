@@ -1,0 +1,21 @@
+qid,question,strategy_a_pred,strategy_b_pred,gold_answer,strategy_a_em,strategy_a_f1,strategy_b_em,strategy_b_f1
+1,Who is the honorary chairman of the Avon Foundation?,Reese Witherspoon,Reese Witherspoon,Reese Witherspoon,1,1.0,1,1.0
+2,What is the survival rate when breast cancer is caught before it spreads?,97 percent five-year,three years,97 percent,0,0.8,0,0.0
+3,What city is the capital of Nuevo Leon?,Monterrey,Monterrey,Monterrey,1,1.0,1,1.0
+4,How many grenades were thrown into the casino building?,three,40,three,1,1.0,0,0.0
+5,When was Roberto Cavalli born?,1940,Roberto,1940,1,1.0,0,0.0
+6,What kind of design did Cavalli study?,textile,female,textile design,0,0.6666666666666666,0,0.0
+7,Who designed the gown that Michelle Obama wore?,Jason Wu,Jason Wu,Jason Wu,1,1.0,1,1.0
+8,Which singer serenaded the Obamas during their first dance?,Beyoncé,Beyoncé,Beyoncé,1,1.0,1,1.0
+9,What is the name of the blogging network Chris Pirillo is president of?,Lockergnome.com,Chris Pirillo,Lockergnome.com,1,1.0,0,0.0
+10,What car does the article compare the 09 Ford Escort to?,'67 Mustang,Chris Pirillo,'67 Mustang,1,1.0,0,0.0
+11,Which film immortalized the phrase smell of napalm in the morning?,Apocalypse Now,Apocalypse Now,Apocalypse Now,1,1.0,1,1.0
+12,What indie film had Coppola parted ways with a lead character in?,The Rain People,Apocalypse Now,The Rain People,1,1.0,0,0.0
+13,At what age did Luciano Pavarotti die?,71,20th-century,71,1,1.0,0,0.0
+14,Who were the ballet dancers that revived interest in classical ballet in the 1970s and 1980s?,Rudolf Nureyev and Mikhail Baryshnikov,Luciano Pavarotti,Rudolf Nureyev and Mikhail Baryshnikov,1,1.0,0,0.0
+15,Who dazzled in Chopard diamonds at the Oscars last year?,Helen Mirren,Coen Brothers,Helen Mirren,1,1.0,0,0.0
+16,What event cast a dark cloud over the eternal sunshine of the Californian mindset?,writers strike,writers strike,writers strike,1,1.0,1,1.0
+17,Which actress experimented with three different hair looks in under a year?,Selma Blair,Selma Blair,Selma Blair,1,1.0,1,1.0
+18,What NBC sitcom is Selma Blair starring in?,"""Kath and Kim",36,Kath and Kim,1,1.0,0,0.0
+19,Who is Baz Luhrmann's costume designer wife?,Catherine Martin,William Shakespeare,Catherine Martin,1,1.0,0,0.0
+20,How many full-length feature films has Baz Luhrmann produced according to the text?,three,trio,three,1,1.0,0,0.0

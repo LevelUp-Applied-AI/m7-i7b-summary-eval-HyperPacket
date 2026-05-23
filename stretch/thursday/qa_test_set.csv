@@ -1,4 +1,21 @@
 qid,article_id,question,gold_answer,gold_evidence_in_article
-EX_01,REPLACE_WITH_ARTICLE_ID_FROM_tech_news_articles_csv,REPLACE_WITH_YOUR_QUESTION,REPLACE_WITH_GOLD_AS_LITERAL_SUBSTRING_OF_ARTICLE,REPLACE_WITH_~1_SENTENCE_FROM_ARTICLE_CONTAINING_THE_ANSWER
-EX_02,REPLACE_WITH_ARTICLE_ID,REPLACE_WITH_YOUR_QUESTION,REPLACE_WITH_GOLD,REPLACE_WITH_EVIDENCE_SENTENCE
-EX_03,REPLACE_WITH_ARTICLE_ID,REPLACE_WITH_YOUR_QUESTION,REPLACE_WITH_GOLD,REPLACE_WITH_EVIDENCE_SENTENCE
+1,NEWS_0008,Who is the honorary chairman of the Avon Foundation?,Reese Witherspoon,"Reese Witherspoon, the Academy Award-winning actress, is honorary chairman of the Avon Foundation"
+2,NEWS_0008,What is the survival rate when breast cancer is caught before it spreads?,97 percent,"According to the Avon Foundation Breast Cancer Crusade, there is a 97 percent five-year survival rate when breast cancer is caught before it spreads"
+3,NEWS_0009,What city is the capital of Nuevo Leon?,Monterrey,"at a casino in Monterrey, Mexico, the capital of Nuevo Leon"
+4,NEWS_0009,How many grenades were thrown into the casino building?,three,"one threw three grenades into the building"
+5,NEWS_0010,When was Roberto Cavalli born?,1940,"Born in Florence in 1940, Cavalli was immersed in an intensely creative environment"
+6,NEWS_0010,What kind of design did Cavalli study?,textile design,"Cavalli studied textile design at the local art institute."
+7,NEWS_0011,Who designed the gown that Michelle Obama wore?,Jason Wu,"The first lady was clad in a long white gown designed by up-and-coming designer Jason Wu"
+8,NEWS_0011,Which singer serenaded the Obamas during their first dance?,Beyoncé,"The Obamas were serenaded by Beyoncé during their first dance"
+9,NEWS_0013,What is the name of the blogging network Chris Pirillo is president of?,Lockergnome.com,"Chris Pirillo is president of Lockergnome.com, a blogging network."
+10,NEWS_0013,What car does the article compare the 09 Ford Escort to?,'67 Mustang,"Will an '09 Ford Escort outpace a '67 Mustang in a drag race?"
+11,NEWS_0014,Which film immortalized the phrase smell of napalm in the morning?,Apocalypse Now,"He immortalized the ""smell of napalm in the morning"" in ""Apocalypse Now,"""
+12,NEWS_0014,What indie film had Coppola parted ways with a lead character in?,The Rain People,"Coppola had parted ways with a lead character in indie film ""The Rain People."""
+13,NEWS_0017,At what age did Luciano Pavarotti die?,71,"Famed tenor Luciano Pavarotti, who died on Thursday at the age of 71"
+14,NEWS_0017,Who were the ballet dancers that revived interest in classical ballet in the 1970s and 1980s?,Rudolf Nureyev and Mikhail Baryshnikov,"Much as the star power of Rudolf Nureyev and Mikhail Baryshnikov revived widespread interest in classical ballet"
+15,NEWS_0020,Who dazzled in Chopard diamonds at the Oscars last year?,Helen Mirren,"Oscar winner Helen Mirren dazzled in Chopard diamonds last year"
+16,NEWS_0020,What event cast a dark cloud over the eternal sunshine of the Californian mindset?,writers strike,"the writers strike cast a dark cloud over the eternal sunshine of the Californian mindset"
+17,NEWS_0021,Which actress experimented with three different hair looks in under a year?,Selma Blair,"ever provocative Selma Blair, who experimented with all three looks in under a year"
+18,NEWS_0021,What NBC sitcom is Selma Blair starring in?,Kath and Kim,"star of NBC's upcoming mom-and-daughter sitcom ""Kath and Kim"""
+19,NEWS_0022,Who is Baz Luhrmann's costume designer wife?,Catherine Martin,"Luhrmann and his costume designer wife Catherine Martin"
+20,NEWS_0022,How many full-length feature films has Baz Luhrmann produced according to the text?,three,"With a filmography comprising of just three full-length feature films"

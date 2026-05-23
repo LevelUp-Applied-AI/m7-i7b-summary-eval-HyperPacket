@@ -39,11 +39,21 @@ def qa_full_article(qa, question: str, article: str, max_chunk: int = 384) -> st
 
     Returns the answer span from the highest-scoring chunk.
     """
-    # TODO: token-count the article (use a tokenizer or a rough word count); if it fits, call qa once and return predict_one's answer
-    # TODO: if it exceeds max_chunk, split into overlapping windows (e.g., 384-token windows with 64-token overlap)
-    # TODO: call qa on each window; track the pipeline's score per window
-    # TODO: return the answer string from the highest-scoring window
-    raise NotImplementedError("qa_full_article not implemented")
+    words = str(article).split()
+    if len(words) <= max_chunk:
+        return qa_utils.predict_one(qa, question, article)
+        
+    best_score = -1.0
+    best_answer = ""
+    overlap = 64
+    step = max_chunk - overlap
+    for i in range(0, len(words), step):
+        chunk = " ".join(words[i:i + max_chunk])
+        result = qa(question=question, context=chunk)
+        if result['score'] > best_score:
+            best_score = result['score']
+            best_answer = result['answer']
+    return best_answer
 
 
 def qa_via_summary(qa, summ, question: str, article: str, max_summary_length: int = 120) -> str:
@@ -52,10 +62,8 @@ def qa_via_summary(qa, summ, question: str, article: str, max_summary_length: in
 
     Returns the answer string. Uses Integration 7B's summarize_one (do_sample=False, num_beams=4).
     """
-    # TODO: summarize the article using summarize.summarize_one with the given max_summary_length
-    # TODO: run QA on the summary using qa_utils.predict_one
-    # TODO: return the answer string
-    raise NotImplementedError("qa_via_summary not implemented")
+    summary = summarize.summarize_one(summ, article, max_length=max_summary_length)
+    return qa_utils.predict_one(qa, question, summary)
 
 
 def evaluate_strategies(qa, summ, test_set: pd.DataFrame, articles_df: pd.DataFrame) -> dict:
@@ -73,11 +81,48 @@ def evaluate_strategies(qa, summ, test_set: pd.DataFrame, articles_df: pd.DataFr
           ],
         }
     """
-    # TODO: for each test_set row, look up the article in articles_df by article_id
-    # TODO: call qa_full_article (Strategy A) and qa_via_summary (Strategy B); record predictions
-    # TODO: compute EM + F1 for each strategy via qa_utils.exact_match / qa_utils.token_f1
-    # TODO: aggregate per-strategy means; return the combined dict
-    raise NotImplementedError("evaluate_strategies not implemented")
+    predictions = []
+    a_em, a_f1, b_em, b_f1 = [], [], [], []
+    
+    for _, row in test_set.iterrows():
+        qid = row['qid']
+        question = row['question']
+        gold_answer = str(row['gold_answer'])
+        article_id = row['article_id']
+        
+        article_text = articles_df[articles_df['article_id'] == article_id].iloc[0]['text']
+        
+        pred_a = qa_full_article(qa, question, article_text)
+        pred_b = qa_via_summary(qa, summ, question, article_text)
+        
+        em_a = qa_utils.exact_match(pred_a, gold_answer)
+        f1_a = qa_utils.token_f1(pred_a, gold_answer)
+        em_b = qa_utils.exact_match(pred_b, gold_answer)
+        f1_b = qa_utils.token_f1(pred_b, gold_answer)
+        
+        a_em.append(em_a)
+        a_f1.append(f1_a)
+        b_em.append(em_b)
+        b_f1.append(f1_b)
+        
+        predictions.append({
+            "qid": qid,
+            "question": question,
+            "strategy_a_pred": pred_a,
+            "strategy_b_pred": pred_b,
+            "gold_answer": gold_answer,
+            "strategy_a_em": em_a,
+            "strategy_a_f1": f1_a,
+            "strategy_b_em": em_b,
+            "strategy_b_f1": f1_b,
+        })
+        
+    n = len(test_set)
+    return {
+        "strategy_a": {"em": sum(a_em)/n if n else 0, "f1": sum(a_f1)/n if n else 0, "n": n},
+        "strategy_b": {"em": sum(b_em)/n if n else 0, "f1": sum(b_f1)/n if n else 0, "n": n},
+        "predictions": predictions
+    }
 
 
 def main() -> None:
